@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Hosan | Creative & Technical Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- C S S --- */
+        
+        /* 1. Global Setup & Theme */
+        :root {
+            --bg-color: #0a0a0a;
+            --primary-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #00ff9d;
+            --accent-glow: rgba(0, 255, 157, 0.5);
+            --accent-secondary: #00d4ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 2. Animated Background Layers */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Animated Gradient */
+        .gradient-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a0a1a 25%, 
+                #0a1a1a 50%, 
+                #0a0a1a 75%, 
+                #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Grid Pattern */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-color);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-secondary);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 600px;
+            height: 600px;
+            background: #ff00ff;
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(50px, 100px) scale(1.1);
+            }
+            66% {
+                transform: translate(-50px, -50px) scale(0.9);
+            }
+        }
+
+        /* Particle Container */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+        
+        /* 3. Cursor Spotlight Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(0, 255, 157, 0.08), transparent 80%);
+            pointer-events: none;
+            z-index: 1000;
+            transition: background 0.1s ease-out;
+        }
+
+
+        /* 4. Layout & Navigation */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 5. Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+        }
+        
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.75rem);
+            font-weight: 300;
+            color: var(--text-color);
+        }
+
+        .typing-text {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.5rem;
+            background-color: var(--accent-color);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+
+        /* 6. General Section Styling */
+        .section {
+            padding: 8rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* 7. About, Services & Hire Me Text Styling */
+        #about p, #services p, #contact p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* 8. Skills Section & Cards */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(30, 30, 30, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 157, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        /* Highlight for Graphics & Video Editing */
+        .highlight-skill {
+            border-left: 3px solid var(--accent-color);
+            background: rgba(0, 255, 157, 0.05);
+        }
+
+        .highlight-skill h3 {
+            color: var(--accent-color);
+        }
+
+        /* 9. Hire Me Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content .email-info {
+            margin: 1.5rem 0 2.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-content .email-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, transparent, rgba(0, 255, 157, 0.1));
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+
+        .contact-btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* 10. Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+            font-size: 0.9rem;
+            color: #888;
+            position: relative;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="bg-animation">
+        <div class="gradient-bg"></div>
+        <div class="grid-bg"></div>
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Hire Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Arham Hosan</h1>
+            <p class="subtitle">I'm a <span id="typing-text" class="typing-text"></span><span class="cursor"></span></p>
+        </div>
+    </header>
+
+    <main>
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title">About Me</h2>
+                <p>
+                    A curious and analytical student from Dhaka, currently at St Joseph Higher Secondary School. I have a passion for technology, from building PCs to programming applications. My creative side thrives on challenges in writing, design, and digital media, and I'm always eager to explore new concepts in science, history, and the arts.
+                </p>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">My Skillset</h2>
+                <div class="skills-grid">
+                    <div class="skill-card highlight-skill" data-aos="fade-up" data-aos-delay="100">
+                        <h3>Graphics Design</h3>
+                        <p>Creating compelling visual content, logos, and digital art using modern design tools. I love turning ideas into striking visuals.</p>
+                    </div>
+                    <div class="skill-card highlight-skill" data-aos="fade-up" data-aos-delay="200">
+                        <h3>Video Editing</h3>
+                        <p>Editing and producing engaging video content. From short clips to longer narratives, I enjoy the process of visual storytelling.</p>
+                    </div>
+                    <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
+                        <h3>Programming & Development</h3>
+                        <p>Skilled in Python and HTML. I build games (like Chrome Dino, Tic Tac Toe) and web apps using Flask for the backend.</p>
+                    </div>
+                    <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
+                        <h3>PC Hardware & Tech</h3>
+                        <p>Experienced with PC building, especially Ryzen CPUs and GPUs. Deep knowledge of gaming performance and optimizing computer setups.</p>
+                    </div>
+                    <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3>Writing & Creativity</h3>
+                        <p>I participate in essay competitions on intellectual themes (like the Berggruen Prize) and enjoy creative writing and problem-solving.</p>
+                    </div>
+                    <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
+                        <h3>AI & Digital Tools</h3>
+                        <p>Familiar with modern internet applications, including AI-powered video generation tools and other digital content creation platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title">Professional Portfolio Designing</h2>
+                <p>
+                    Leveraging my skills in graphics design, video editing, and web development, I create stunning, professional portfolios that make a lasting impression. From sleek, minimalist designs to interactive user experiences, I help you showcase your skills and projects in the best possible light. Whether you're an artist, developer, or creative professional, let's build a portfolio that tells your unique story.
+                </p>
+            </div>
+        </section>
+
+        <!-- HIRE ME SECTION -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-content" data-aos="fade-up">
+                    <h2 class="section-title">Hire Me</h2>
+                    <p>
+                        Looking for high-quality digital content? I specialize in creating engaging social media posts, designing custom portfolios like this one, and professionally editing videos to bring your vision to life.
+                    </p>
+                    <p class="email-info">
+                        For inquiries, contact me via email at <a href="mailto:hck7611@gmail.com">hck7611@gmail.com</a>
+                    </p>
+                    <a href="https://www.instagram.com/__arhamhossain/" class="contact-btn" target="_blank" rel="noopener noreferrer">Hire Me Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arham Hosan. Crafted with passion.</p>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+        });
+
+        // 2. Typing Animation
+        const roles = ["Graphics Designer.", "Video Editor.", "Creative Developer.", "Tech Enthusiast."];
+        let roleIndex = 0;
+        let charIndex = 0;
+        const typingSpeed = 100;
+        const erasingSpeed = 50;
+        const delayBetweenRoles = 2000;
+        const typingTextElement = document.getElementById("typing-text");
+
+        function type() {
+            if (charIndex < roles[roleIndex].length) {
+                typingTextElement.textContent += roles[roleIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingSpeed);
+            } else {
+                setTimeout(erase, delayBetweenRoles);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typingTextElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingSpeed);
+            } else {
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(type, typingSpeed + 200);
+            }
+        }
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            setTimeout(type, 500);
+        });
+
+        // 3. Cursor Spotlight Effect
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--x', `${e.clientX}px`);
+            document.body.style.setProperty('--y', `${e.clientY}px`);
+        });
+
+        // 4. Create Floating Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size between 1-4px
+                const size = Math.random() * 3 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random starting position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay and duration
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+    </script>
+</body>
+</html>
